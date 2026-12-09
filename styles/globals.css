@@ -1,0 +1,120 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-[#070a12] text-slate-100 antialiased;
+    @apply selection:bg-cyan-300/30 selection:text-white;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #070a12;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-cyan-700;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cyan-500;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section-block {
+    @apply scroll-mt-24 pt-12 pb-16 md:pt-16 md:pb-24;
+  }
+
+  .surface-card {
+    @apply rounded-3xl border border-white/10 bg-white/[0.035];
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-sm text-white transition duration-200 placeholder:text-slate-500 focus:border-cyan-300/60;
+  }
+
+  .btn-solid {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950 transition duration-200 hover:bg-cyan-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition duration-200 hover:border-cyan-300/50 hover:bg-white/10;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-200 via-white to-indigo-200 bg-clip-text text-transparent;
+  }
+
+  .dot-live {
+    animation: soft-pulse 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #0e7490 #070a12;
+}
+
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+}
